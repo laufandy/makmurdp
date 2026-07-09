@@ -1,0 +1,11 @@
+# DEMO SEMENTARA: izinkan commit gambar upload (kembalikan ke * setelah demo)
+*
+!.gitignore
+!produk/
+!produk/**
+!slider-banner/
+!slider-banner/**
+!keranjang-lampiran/
+!keranjang-lampiran/**
+!bukti-transfer/
+!bukti-transfer/**

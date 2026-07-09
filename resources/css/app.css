@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-brand: #0284c7;
+    --color-brand-dark: #0369a1;
+    --color-brand-light: #e0f2fe;
+    --color-accent: #10b981;
+    --color-accent-dark: #059669;
+    --color-accent-light: #d1fae5;
+}
+
+details > summary {
+    list-style: none;
+    cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+    display: none;
+}
+
+details[open] .chevron-icon {
+    transform: rotate(180deg);
+}
+
+.produk-lainnya-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+}
+
+@media (min-width: 640px) {
+    .produk-lainnya-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 1024px) {
+    .produk-lainnya-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* Mobile drawer */
+body.drawer-open {
+    overflow: hidden;
+}
+
+[data-drawer] {
+    pointer-events: none;
+}
+
+[data-drawer][data-open="true"] {
+    pointer-events: auto;
+}
+
+.mobile-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+[data-drawer][data-open="true"] .mobile-drawer-overlay {
+    opacity: 1;
+}
+
+.mobile-drawer-panel {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    z-index: 70;
+    width: min(320px, 85vw);
+    background: white;
+    overflow-y: auto;
+    transition: transform 0.3s ease;
+}
+
+.mobile-drawer-panel--right {
+    right: 0;
+    transform: translateX(100%);
+}
+
+.mobile-drawer-panel--left {
+    left: 0;
+    transform: translateX(-100%);
+}
+
+[data-drawer][data-open="true"] .mobile-drawer-panel--right {
+    transform: translateX(0);
+}
+
+[data-drawer][data-open="true"] .mobile-drawer-panel--left {
+    transform: translateX(0);
+}
+
+.produk-lainnya-grid > * {
+    min-width: 0;
+}
+
+.produk-lainnya-kotak {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    border-radius: 0.5rem;
+    overflow: hidden;
+}
